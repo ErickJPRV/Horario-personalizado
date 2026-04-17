@@ -1,38 +1,367 @@
-.App {
-  text-align: center;
+/* =========================================
+   ESTILO LO-FI & ADAPTABLE - HORARIO UNAM
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  /* Paleta Lo-Fi / Pastel Vaporwave */
+  --bg: #fdf6e3;        /* Beige muy suave (Solarized Light) */
+  --card-bg: #ffffff;
+  --text-main: #657b83; /* Gris suave */
+  --text-bold: #586e75;
+  --accent: #d1b1eb;    /* Lavanda pastel */
+  --accent-2: #add8e6;  /* Azul claro pastel */
+  --accent-3: #ffb7b2;  /* Rosa pastel */
+  --border: #f0e6d2;    /* Borde muy tenue */
+  --shadow: rgba(0, 0, 0, 0.05);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   min-height: 100vh;
+  padding: 20px;
+}
+
+/* Contenedor Principal Centrado */
+.container {
+  max-width: 1300px;
+  width: 100%;
+  text-align: center;
+  animation: pageIn 1.2s ease-out; /* Animación de entrada suave */
+}
+
+/* Cabecera Pro */
+.header-pro {
+  margin-bottom: 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 15px;
+}
+
+h1 {
+  color: var(--text-bold);
+  font-weight: 700;
+  font-size: 2rem;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+/* Select de Ciclo Estilizado */
+.ciclo-select {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px var(--shadow);
+}
+
+.ciclo-select:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   DISEÑO PARA ESCRITORIO (TABLA GRANDE)
+   ========================================= */
+
+@media (min-width: 992px) {
+  .table-wrapper {
+    background: var(--card-bg);
+    padding: 5px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px var(--shadow);
+    overflow: hidden; /* Limpiar bordes redondeados */
+  }
+
+  .horario-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed; /* Ancho de columnas fijo */
+  }
+
+  /* Cabecera de la Tabla Lo-Fi */
+  .horario-table th {
+    background: #fdfcf9;
+    color: var(--text-bold);
+    padding: 15px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .horario-table th:not(:last-child) {
+    border-right: 1px solid var(--border);
+  }
+
+  /* Celdas de la Tabla */
+  .horario-table td {
+    padding: 10px;
+    height: 100px; /* Altura generosa para las clases */
+    vertical-align: middle;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .horario-table td:not(:last-child) {
+    border-right: 1px solid var(--border);
+  }
+
+  /* Celdas vacías */
+  .clase-td:empty {
+    background: #fdfcf933; /* Un toque visual muy sutil */
+  }
+
+  /* Columna de Horas */
+  .hora-cell {
+    background: #fdfcf9;
+    color: var(--text-bold);
+    font-weight: 600;
+    font-size: 0.8rem;
+    width: 160px; /* Más ancho para que la hora entre bien */
+    text-align: center;
+    padding-right: 20px;
+  }
+
+  /* Tarjetas de Clases Estilo Lo-Fi */
+  .clase-card-inner {
+    background: rgba(88, 166, 255, 0.1); /* Por defecto */
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    width: 100%;
+    transition: all 0.4s ease; /* Animación hover suave */
+    animation: cardScale 0.6s ease-out; /* Animación de entrada de tarjeta */
+  }
+
+  /* Hover sutil y limpio */
+  .clase-card-inner:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px var(--shadow);
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+
+  /* Re-estilizando el detalle de la pestaña (opcional mantenerlo) */
+  .clase-card-inner::after {
+    display: none; /* Lo quitamos para un look más limpio */
+  }
+
+  .curso-name {
+    color: var(--text-bold);
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .aula-tag {
+    color: #ef4444; /* Rojo para el código del aula */
+    background: #fee2e2;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 700;
+  }
+}
+
+/* =========================================
+   DISEÑO PARA MÓVILES (ADAPTABLE)
+   ========================================= */
+
+@media (max-width: 991px) {
+  .horario-table {
+    display: none; /* Ocultar la tabla tradicional */
+  }
+
+  /* Crear una lista de tarjetas por día */
+  .table-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  /* Estilizar el contenedor de cada día (tendremos que mapear esto en el JS después) */
+  /* Por ahora simulamos con lo que hay */
+  
+  .dia-card-mobile {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 15px var(--shadow);
+  }
+
+  h3 {
+    color: var(--text-bold);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 10px;
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .clase-item-mobile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .clase-item-mobile:last-child {
+    border-bottom: none;
+  }
+
+  .info-hora-mobile {
+    font-size: 0.8rem;
+    color: var(--text-main);
+  }
+
+  .info-clase-mobile {
+    text-align: right;
+  }
+}
+
+/* =========================================
+   ANIMACIONES
+   ========================================= */
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cardScale {
+  0% { opacity: 0; transform: scale(0.8); }
+  70% { transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+/* Control de visibilidad */
+@media (min-width: 992px) {
+  .mobile-only { display: none; }
+}
+
+@media (max-width: 991px) {
+  .desktop-only { display: none; }
+  .mobile-only {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+/* Inputs de edición */
+.ciclo-input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--accent);
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text-bold);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.edit-input-hora {
+  width: 100%;
+  border: none;
+  background: #fdf6e3;
+  font-size: 0.75rem;
+  text-align: right;
+  color: var(--text-main);
+}
+
+.edit-cell-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+}
+
+.edit-cell-container input {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  padding: 2px;
+}
+
+.aula-small { font-weight: bold; color: #ef4444; }
+
+.btn-edit, .btn-save {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 5px;
+  transition: 0.3s;
+}
+
+.btn-edit { background: var(--accent-2); color: #4a5568; }
+.btn-save { background: var(--accent); color: white; box-shadow: 0 4px 10px rgba(209, 177, 235, 0.5); }
+
+.lofi-hint {
+  margin-top: 20px;
+  font-style: italic;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.button-group {
+  display: flex;
+  gap: 10px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.btn-new {
+  background: var(--accent-3); /* Color rosa/pastel */
+  color: #4a5568;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-new:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.ciclo-input-edit {
+  background: white;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 8px 15px;
+  font-size: 1rem;
+  color: var(--text-bold);
+  outline: none;
 }
